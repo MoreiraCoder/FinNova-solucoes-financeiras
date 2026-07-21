@@ -1,0 +1,1253 @@
+<!doctype html>
+<htm lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinNova - Soluções Financeiras</title>
+  <link rel="icon" href="./assets/img/moeda.png" type="image/png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="assets/Javascript/script.js"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                dark: "#0F2A4A",
+                light: "#1A3E68",
+                accent: "#00D66C",
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      .typing-cursor::after {
+        content: "|";
+        animation: blink 0.8s infinite;
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.8s ease-out,
+          transform 0.8s ease-out;
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid #00d66c;
+        outline-offset: 2px;
+      }
+
+      @keyframes pulse-green {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.3);
+          opacity: 0.7;
+        }
+      }
+      .online-pulse {
+        animation: pulse-green 2s infinite ease-in-out;
+      }
+    </style>
+  </head>
+
+  <body
+    class="font-['Inter',_sans-serif] bg-gray-100 text-gray-800 antialiased min-h-screen relative"
+  >
+    <div
+      class="bg-white text-gray-600 text-xs sm:text-sm px-4 sm:px-16 py-2 flex justify-between items-center border-b border-gray-200"
+    >
+      <div>
+        Atendimento:
+        <a
+          href="tel:08007002026"
+          class="hover:underline font-medium text-gray-800"
+          >0800 700 2026</a
+        >
+        | <a href="#faq" class="hover:underline text-gray-700">Ouvidoria</a>
+      </div>
+      <nav
+        aria-label="Links úteis superiores"
+        class="space-x-6 hidden sm:block font-normal"
+      >
+        <button
+          id="topbar-chat-btn"
+          class="hover:underline text-brand-dark font-medium transition inline-flex items-center gap-1 focus:outline-none"
+        >
+          <span class="w-2 h-2 rounded-full bg-green-500 inline-block"></span>
+          Chat Online
+        </button>
+        <a href="#diferenciais" class="hover:underline text-gray-700 transition"
+          >Segurança</a
+        >
+        <a href="#footer" class="hover:underline text-gray-700 transition"
+          >Trabalhe Conosco</a
+        >
+        <a href="#faq" class="hover:underline text-gray-700 transition"
+          >Acessibilidade</a
+        >
+      </nav>
+    </div>
+
+    <header
+      class="bg-white shadow-sm sticky top-0 z-40 px-4 sm:px-16 py-4 sm:py-6 flex flex-wrap justify-between items-center gap-4 sm:gap-6"
+    >
+      <a
+        href="#"
+        class="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight hover:opacity-80 transition focus:outline-none"
+        aria-label="FinNova Página Inicial"
+      >
+        Fin<span class="text-brand-accent">Nova</span>
+      </a>
+
+      <nav aria-label="Menu principal" class="hidden md:block">
+        <ul class="flex space-x-8 text-base font-normal text-gray-700">
+          <li>
+            <a
+              href="#produtos"
+              class="hover:text-brand-light focus:text-brand-light transition"
+              >Pra Você</a
+            >
+          </li>
+          <li>
+            <a
+              href="#diferenciais"
+              class="hover:text-brand-light focus:text-brand-light transition"
+              >Diferenciais</a
+            >
+          </li>
+          <li>
+            <a
+              href="#simulador"
+              class="hover:text-brand-light focus:text-brand-light transition"
+              >Rendimento</a
+            >
+          </li>
+          <li>
+            <a
+              href="#faq"
+              class="hover:text-brand-light focus:text-brand-light transition"
+              >Dúvidas</a
+            >
+          </li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-4">
+        <a
+          href="#login"
+          class="px-4 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base font-medium text-gray-800 border border-gray-800 rounded-lg hover:bg-gray-900 hover:text-white transition cursor-pointer"
+        >
+          Acessar Conta
+        </a>
+        <button
+          id="btn-open-modal"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          class="px-4 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base font-medium text-gray-900 bg-brand-accent rounded-lg hover:brightness-95 transition shadow-sm active:scale-95 cursor-pointer"
+        >
+          Abra sua Conta
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div
+        id="register-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+        class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300"
+      >
+        <div
+          class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl transform scale-95 transition-transform duration-300 relative"
+          id="modal-content"
+        >
+          <button
+            id="btn-close-modal"
+            aria-label="Fechar janela de cadastro"
+            class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-2xl font-normal p-2 rounded-lg focus:outline-none"
+          >
+            &times;
+          </button>
+
+          <div class="mb-6">
+            <h2 id="modal-title" class="text-2xl font-bold text-gray-900">
+              Abra sua conta FinNova
+            </h2>
+            <p class="text-sm text-gray-600 mt-1 font-normal">
+              Leva menos de 2 minutos. Sem taxas de manutenção.
+            </p>
+          </div>
+
+          <div
+            id="modal-feedback"
+            role="alert"
+            class="hidden mb-4 p-3 text-sm rounded-lg text-center font-normal"
+          ></div>
+
+          <form id="register-form" class="space-y-4">
+            <div>
+              <label
+                for="modal-nome"
+                class="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1"
+                >Nome Completo</label
+              >
+              <input
+                type="text"
+                id="modal-nome"
+                required
+                placeholder="Digite seu nome"
+                class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-accent outline-none text-sm font-normal text-gray-800 appearance-none"
+              />
+            </div>
+            <div>
+              <label
+                for="modal-email"
+                class="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1"
+                >E-mail</label
+              >
+              <input
+                type="email"
+                id="modal-email"
+                required
+                placeholder="seu@email.com"
+                class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-accent outline-none text-sm font-normal text-gray-800 appearance-none"
+              />
+            </div>
+            <div>
+              <label
+                for="modal-phone"
+                class="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1"
+                >Celular / WhatsApp</label
+              >
+              <input
+                type="tel"
+                id="modal-phone"
+                required
+                placeholder="(11) 99999-9999"
+                class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-accent outline-none text-sm font-normal text-gray-800 appearance-none"
+              />
+            </div>
+            <div>
+              <label
+                for="modal-cpf"
+                class="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1"
+                >CPF ou CNPJ</label
+              >
+              <input
+                type="text"
+                id="modal-cpf"
+                maxlength="18"
+                required
+                placeholder="000.000.000-00"
+                class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-accent outline-none text-sm font-normal text-gray-800 appearance-none"
+              />
+            </div>
+
+            <button
+              type="submit"
+              id="btn-modal-submit"
+              class="w-full py-3.5 bg-brand-accent text-gray-900 font-semibold text-base rounded-lg hover:brightness-95 transition shadow-md mt-4 cursor-pointer"
+            >
+              Finalizar Cadastro Gratuito
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <section
+        id="hero-section"
+        aria-label="Apresentação Principal"
+        class="relative bg-cover bg-center bg-no-repeat text-white px-4 sm:px-12 lg:px-16 py-12 sm:py-20 lg:py-28 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center min-h-[70vh] sm:min-h-[75vh] overflow-hidden"
+        style="
+          background-image: url(&quot;assets/IMG/Technology share chart.avif&quot;);
+        "
+      >
+        <div class="absolute inset-0 bg-slate-900/80"></div>
+
+        <div
+          class="relative z-10 lg:col-span-7 space-y-4 sm:space-y-6 text-left"
+        >
+          <h1
+            id="typewriter-title"
+            class="text-3xl sm:text-5xl lg:text-7xl font-extrabold leading-tight sm:leading-[1.1] text-white drop-shadow-md tracking-tight typing-cursor min-h-[90px] sm:min-h-[120px]"
+          ></h1>
+
+          <p
+            class="text-base sm:text-xl lg:text-2xl text-gray-200 font-normal drop-shadow max-w-2xl leading-relaxed reveal"
+          >
+            Soluções completas para gestão de conta digital, Pix PJ, cartões sem
+            anuidade e rendimentos automáticos para o seu dia a dia.
+          </p>
+        </div>
+
+        <div
+          id="login"
+          class="relative z-10 lg:col-span-5 bg-white text-gray-800 p-5 sm:p-7 rounded-2xl shadow-2xl w-full max-w-md mx-auto lg:ml-auto lg:mr-0 border border-gray-100 reveal scroll-mt-28 mt-2 lg:mt-0"
+        >
+          <h2 class="text-lg sm:text-xl font-bold text-gray-900 mb-3 sm:mb-4">
+            Acesse seu Internet Banking
+          </h2>
+
+          <div
+            id="login-feedback"
+            role="alert"
+            class="hidden mb-3 p-2.5 text-xs rounded-lg text-center font-normal"
+          ></div>
+
+          <form id="login-form" class="space-y-3.5 sm:space-y-4">
+            <div>
+              <label
+                for="cpf"
+                class="block text-[11px] font-semibold text-gray-600 uppercase tracking-wider mb-1"
+                >CPF ou CNPJ</label
+              >
+              <input
+                type="text"
+                id="cpf"
+                maxlength="18"
+                placeholder="000.000.000-00"
+                required
+                class="w-full p-3 border border-gray-300 text-gray-800 font-normal text-sm rounded-lg focus:ring-2 focus:ring-brand-accent outline-none transition appearance-none"
+              />
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label
+                  for="senha"
+                  class="block text-[11px] font-semibold text-gray-600 uppercase tracking-wider"
+                  >Senha de Acesso</label
+                >
+                <button
+                  type="button"
+                  id="btn-forgot-pass"
+                  class="text-xs text-brand-dark font-semibold hover:underline focus:outline-none"
+                >
+                  Esqueceu?
+                </button>
+              </div>
+              <input
+                type="password"
+                id="senha"
+                placeholder="••••••••"
+                required
+                class="w-full p-3 border border-gray-300 text-gray-800 font-normal text-sm rounded-lg focus:ring-2 focus:ring-brand-accent outline-none transition appearance-none"
+              />
+            </div>
+
+            <button
+              type="submit"
+              id="btn-submit"
+              class="w-full py-3 bg-brand-accent text-gray-900 font-semibold text-base rounded-lg hover:brightness-95 active:scale-[0.99] transition shadow-sm mt-1 flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Entrar na Conta</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section
+        aria-label="Estatísticas da Empresa"
+        class="bg-brand-dark text-white py-16 px-6 sm:px-16"
+      >
+        <div
+          class="max-w-[1600px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center reveal"
+        >
+          <div class="space-y-2">
+            <div class="text-3xl sm:text-5xl font-bold text-brand-accent">
+              +2M
+            </div>
+            <p class="text-gray-300 text-sm sm:text-base font-normal">
+              Clientes Ativos
+            </p>
+          </div>
+          <div class="space-y-2">
+            <div class="text-3xl sm:text-5xl font-bold text-brand-accent">
+              R$ 15Bi
+            </div>
+            <p class="text-gray-300 text-sm sm:text-base font-normal">
+              Transacionados/Ano
+            </p>
+          </div>
+          <div class="space-y-2">
+            <div class="text-3xl sm:text-5xl font-bold text-brand-accent">
+              99.8%
+            </div>
+            <p class="text-gray-300 text-sm sm:text-base font-normal">
+              Uptime da Plataforma
+            </p>
+          </div>
+          <div class="space-y-2">
+            <div class="text-3xl sm:text-5xl font-bold text-brand-accent">
+              4.8/5
+            </div>
+            <p class="text-gray-300 text-sm sm:text-base font-normal">
+              Avaliação nos Apps
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="produtos"
+        class="px-6 sm:px-16 py-20 sm:py-28 max-w-[1600px] mx-auto"
+      >
+        <div class="text-center mb-12 sm:mb-16 space-y-3 sm:space-y-4 reveal">
+          <h2 class="text-3xl sm:text-5xl font-bold text-gray-900">
+            Nossos Produtos e Serviços
+          </h2>
+          <p class="text-base sm:text-xl text-gray-600 font-normal">
+            Clique em um card para ver mais detalhes e solicitar o serviço.
+          </p>
+        </div>
+
+        <div
+          class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 items-start"
+        >
+          <div
+            tabindex="0"
+            role="button"
+            aria-expanded="false"
+            class="product-card bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden group focus:outline-none"
+          >
+            <div
+              class="text-3xl sm:text-4xl mb-4 sm:mb-6 transition-transform group-hover:scale-110"
+              aria-hidden="true"
+            >
+              ⚡
+            </div>
+            <h3
+              class="text-xl sm:text-2xl font-bold text-gray-900 mb-2 sm:mb-3"
+            >
+              Pix & Pagamentos
+            </h3>
+            <p
+              class="text-gray-600 font-normal text-sm sm:text-base leading-relaxed"
+            >
+              Transferências instantâneas gratuitas 24 horas por dia, com
+              limites ajustáveis via app.
+            </p>
+
+            <div
+              class="product-details max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-in-out border-t border-gray-100 mt-0"
+            >
+              <ul class="text-xs sm:text-sm text-gray-600 space-y-2 pt-4">
+                <li class="flex items-center gap-2">
+                  <span class="text-brand-accent font-bold">✓</span> Chaves
+                  Ilimitadas
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="text-brand-accent font-bold">✓</span> Agendamento
+                  Inteligente
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="text-brand-accent font-bold">✓</span> QR Code
+                  Dinâmico
+                </li>
+              </ul>
+              <button
+                data-service="Pix e Pagamentos"
+                class="btn-card-action mt-4 w-full py-2.5 bg-brand-dark text-white rounded-lg text-xs sm:text-sm font-medium hover:bg-slate-800 transition"
+              >
+                Conhecer Pix
+              </button>
+            </div>
+          </div>
+
+          <div
+            tabindex="0"
+            role="button"
+            aria-expanded="false"
+            class="product-card bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden group focus:outline-none"
+          >
+            <div
+              class="text-3xl sm:text-4xl mb-4 sm:mb-6 transition-transform group-hover:scale-110"
+              aria-hidden="true"
+            >
+              💳
+            </div>
+            <h3
+              class="text-xl sm:text-2xl font-bold text-gray-900 mb-2 sm:mb-3"
+            >
+              Cartão FinNova
+            </h3>
+            <p
+              class="text-gray-600 font-normal text-sm sm:text-base leading-relaxed"
+            >
+              Débito e crédito sem anuidade, suporte a carteiras digitais e
+              programa de recompensas.
+            </p>
+
+            <div
+              class="product-details max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-in-out border-t border-gray-100 mt-0"
+            >
+              <ul class="text-xs sm:text-sm text-gray-600 space-y-2 pt-4">
+                <li class="flex items-center gap-2">
+                  <span class="text-brand-accent font-bold">✓</span> Cartão
+                  Virtual Instantâneo
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="text-brand-accent font-bold">✓</span> Cashback em
+                  compras
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="text-brand-accent font-bold">✓</span> Apple &
+                  Google Pay
+                </li>
+              </ul>
+              <button
+                data-service="Cartão FinNova"
+                class="btn-card-action mt-4 w-full py-2.5 bg-brand-dark text-white rounded-lg text-xs sm:text-sm font-medium hover:bg-slate-800 transition"
+              >
+                Pedir Cartão
+              </button>
+            </div>
+          </div>
+
+          <div
+            tabindex="0"
+            role="button"
+            aria-expanded="false"
+            class="product-card bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden group focus:outline-none"
+          >
+            <div
+              class="text-3xl sm:text-4xl mb-4 sm:mb-6 transition-transform group-hover:scale-110"
+              aria-hidden="true"
+            >
+              💼
+            </div>
+            <h3
+              class="text-xl sm:text-2xl font-bold text-gray-900 mb-2 sm:mb-3"
+            >
+              Soluções PJ
+            </h3>
+            <p
+              class="text-gray-600 font-normal text-sm sm:text-base leading-relaxed"
+            >
+              Emissão de boletos, gestão de caixa, maquininha e tarifas
+              simplificadas para PMEs.
+            </p>
+
+            <div
+              class="product-details max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-in-out border-t border-gray-100 mt-0"
+            >
+              <ul class="text-xs sm:text-sm text-gray-600 space-y-2 pt-4">
+                <li class="flex items-center gap-2">
+                  <span class="text-brand-accent font-bold">✓</span> Gestão de
+                  Acessos
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="text-brand-accent font-bold">✓</span> Boletos com
+                  taxa fixa
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="text-brand-accent font-bold">✓</span> Extrato OFX
+                  para contabilidade
+                </li>
+              </ul>
+              <button
+                data-service="Conta PJ"
+                class="btn-card-action mt-4 w-full py-2.5 bg-brand-dark text-white rounded-lg text-xs sm:text-sm font-medium hover:bg-slate-800 transition"
+              >
+                Abrir Conta PJ
+              </button>
+            </div>
+          </div>
+
+          <div
+            tabindex="0"
+            role="button"
+            aria-expanded="false"
+            class="product-card bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden group focus:outline-none"
+          >
+            <div
+              class="text-3xl sm:text-4xl mb-4 sm:mb-6 transition-transform group-hover:scale-110"
+              aria-hidden="true"
+            >
+              📈
+            </div>
+            <h3
+              class="text-xl sm:text-2xl font-bold text-gray-900 mb-2 sm:mb-3"
+            >
+              Rendimento Fixo
+            </h3>
+            <p
+              class="text-gray-600 font-normal text-sm sm:text-base leading-relaxed"
+            >
+              Seu dinheiro rendendo 100% do CDI desde o primeiro dia na conta,
+              com liquidez diária.
+            </p>
+
+            <div
+              class="product-details max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-in-out border-t border-gray-100 mt-0"
+            >
+              <ul class="text-xs sm:text-sm text-gray-600 space-y-2 pt-4">
+                <li class="flex items-center gap-2">
+                  <span class="text-brand-accent font-bold">✓</span> Garantido
+                  pelo FGC
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="text-brand-accent font-bold">✓</span> Sem IOF
+                  após 30 dias
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="text-brand-accent font-bold">✓</span> Resgate
+                  24/7
+                </li>
+              </ul>
+              <a
+                href="#simulador"
+                class="block text-center mt-4 w-full py-2.5 bg-brand-dark text-white rounded-lg text-xs sm:text-sm font-medium hover:bg-slate-800 transition"
+              >
+                Simular Agora
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="diferenciais"
+        class="bg-white py-20 sm:py-24 px-6 sm:px-16 border-y border-gray-200"
+      >
+        <div class="max-w-[1600px] mx-auto">
+          <div class="text-center mb-12 sm:mb-16 space-y-3 sm:space-y-4 reveal">
+            <h2 class="text-3xl sm:text-5xl font-bold text-gray-900">
+              Por que escolher a FinNova?
+            </h2>
+            <p class="text-base sm:text-xl text-gray-600 font-normal">
+              Construímos uma experiência financeira moderna e sem burocracias.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-8 sm:gap-10">
+            <div
+              class="p-6 sm:p-8 bg-gray-50 rounded-2xl border border-gray-200 space-y-4 reveal"
+            >
+              <div
+                class="w-12 sm:w-14 h-12 sm:h-14 bg-brand-accent/20 text-brand-dark rounded-xl flex items-center justify-center text-xl sm:text-2xl"
+                aria-hidden="true"
+              >
+                🔒
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-gray-900">
+                Segurança Bancária de Ponta
+              </h3>
+              <p
+                class="text-gray-600 font-normal text-sm sm:text-base leading-relaxed"
+              >
+                Criptografia de nível militar, biometria facial avançada e
+                proteção garantida pelo Fundo Garantidor de Créditos (FGC).
+              </p>
+            </div>
+
+            <div
+              class="p-6 sm:p-8 bg-gray-50 rounded-2xl border border-gray-200 space-y-4 reveal"
+            >
+              <div
+                class="w-12 sm:w-14 h-12 sm:h-14 bg-brand-accent/20 text-brand-dark rounded-xl flex items-center justify-center text-xl sm:text-2xl"
+                aria-hidden="true"
+              >
+                🎧
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-gray-900">
+                Atendimento Humano 24/7
+              </h3>
+              <p
+                class="text-gray-600 font-normal text-sm sm:text-base leading-relaxed"
+              >
+                Chega de falar com robôs travados. Nossa equipe de especialistas
+                está pronta para te atender a qualquer hora do dia ou da noite.
+              </p>
+            </div>
+
+            <div
+              class="p-6 sm:p-8 bg-gray-50 rounded-2xl border border-gray-200 space-y-4 reveal"
+            >
+              <div
+                class="w-12 sm:w-14 h-12 sm:h-14 bg-brand-accent/20 text-brand-dark rounded-xl flex items-center justify-center text-xl sm:text-2xl"
+                aria-hidden="true"
+              >
+                🎯
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-gray-900">
+                Zero Tarifas Escondidas
+              </h3>
+              <p
+                class="text-gray-600 font-normal text-sm sm:text-base leading-relaxed"
+              >
+                Transparência total. Sem taxa de manutenção de conta, sem
+                anuidade no cartão e extrato simplificado.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="simulador" class="py-20 sm:py-24 px-4 sm:px-16 bg-gray-100">
+        <div
+          class="max-w-4xl mx-auto bg-white p-6 sm:p-14 rounded-3xl shadow-xl border border-gray-200 reveal"
+        >
+          <div class="text-center mb-8 sm:mb-10 space-y-2 sm:space-y-3">
+            <h2 class="text-2xl sm:text-4xl font-bold text-gray-900">
+              Simulador de Rendimento
+            </h2>
+            <p class="text-sm sm:text-lg text-gray-600 font-normal">
+              Veja quanto seu dinheiro rende parado na conta FinNova (100% do
+              CDI) em 12 meses.
+            </p>
+          </div>
+
+          <div class="space-y-8">
+            <div>
+              <div class="flex justify-between items-center mb-4">
+                <label
+                  for="range-valor"
+                  class="text-base sm:text-lg font-semibold text-gray-800"
+                  >Valor Aplicado:</label
+                >
+                <span
+                  id="valor-display"
+                  class="text-xl sm:text-3xl font-bold text-brand-dark"
+                  >R$ 10.000</span
+                >
+              </div>
+              <input
+                type="range"
+                id="range-valor"
+                min="1000"
+                max="100000"
+                step="1000"
+                value="10000"
+                aria-label="Ajustar valor do rendimento"
+                class="w-full h-3 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-brand-accent focus:outline-none"
+              />
+              <div class="flex justify-between text-xs text-gray-500 mt-2">
+                <span>R$ 1.000</span>
+                <span>R$ 50.000</span>
+                <span>R$ 100.000</span>
+              </div>
+            </div>
+
+            <div
+              class="grid sm:grid-cols-2 gap-4 sm:gap-6 pt-6 border-t border-gray-200"
+            >
+              <div
+                class="bg-brand-accent/10 p-5 sm:p-6 rounded-2xl border border-brand-accent/30 text-center"
+              >
+                <p
+                  class="text-xs sm:text-sm font-semibold text-gray-700 uppercase"
+                >
+                  Na FinNova (12 meses)
+                </p>
+                <p
+                  id="resultado-finnova"
+                  class="text-2xl sm:text-3xl font-bold text-brand-dark mt-2"
+                >
+                  R$ 11.070,00
+                </p>
+                <p
+                  id="lucro-finnova"
+                  class="text-xs text-green-700 font-normal mt-1"
+                >
+                  + R$ 1.070,00 de rendimento
+                </p>
+              </div>
+
+              <div
+                class="bg-gray-50 p-5 sm:p-6 rounded-2xl border border-gray-200 text-center"
+              >
+                <p
+                  class="text-xs sm:text-sm font-semibold text-gray-500 uppercase"
+                >
+                  Na Poupança Tradicional
+                </p>
+                <p
+                  id="resultado-poupanca"
+                  class="text-2xl sm:text-3xl font-bold text-gray-600 mt-2"
+                >
+                  R$ 10.617,00
+                </p>
+                <p
+                  id="lucro-poupanca"
+                  class="text-xs text-gray-500 font-normal mt-1"
+                >
+                  + R$ 617,00 de rendimento
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        aria-label="Depoimentos de Clientes"
+        class="py-20 sm:py-24 px-6 sm:px-16 bg-white border-t border-gray-200"
+      >
+        <div class="max-w-[1600px] mx-auto">
+          <div class="text-center mb-12 sm:mb-16 space-y-3 sm:space-y-4 reveal">
+            <h2 class="text-3xl sm:text-5xl font-bold text-gray-900">
+              O que dizem nossos clientes
+            </h2>
+            <p class="text-base sm:text-xl text-gray-600 font-normal">
+              A opinião de quem já simplificou a rotina financeira conosco.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
+            <div
+              class="p-6 sm:p-8 bg-gray-50 rounded-2xl border border-gray-200 space-y-4 reveal"
+            >
+              <div
+                class="flex text-yellow-500 text-lg sm:text-xl"
+                aria-label="5 de 5 estrelas"
+              >
+                ★★★★★
+              </div>
+              <p
+                class="text-gray-600 font-normal italic text-sm sm:text-base leading-relaxed"
+              >
+                "Troquei o banco tradicional pela FinNova na minha empresa PJ e
+                a economia com tarifas de boleto e PIX foi surreal no primeiro
+                mês."
+              </p>
+              <div
+                class="pt-4 border-t border-gray-200 flex items-center gap-3"
+              >
+                <div
+                  class="w-10 h-10 rounded-full bg-brand-dark text-white font-semibold flex items-center justify-center"
+                >
+                  RC
+                </div>
+                <div>
+                  <p class="font-semibold text-gray-900 text-sm">
+                    Ricardo Cavalcante
+                  </p>
+                  <p class="text-xs text-gray-500">Empresário - São Paulo</p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="p-6 sm:p-8 bg-gray-50 rounded-2xl border border-gray-200 space-y-4 reveal"
+            >
+              <div
+                class="flex text-yellow-500 text-lg sm:text-xl"
+                aria-label="5 de 5 estrelas"
+              >
+                ★★★★★
+              </div>
+              <p
+                class="text-gray-600 font-normal italic text-sm sm:text-base leading-relaxed"
+              >
+                "O app é extremamente fluido e o rendimento diário da conta faz
+                uma baita diferença. O atendimento no WhatsApp resolveu minha
+                dúvida em 2 minutos."
+              </p>
+              <div
+                class="pt-4 border-t border-gray-200 flex items-center gap-3"
+              >
+                <div
+                  class="w-10 h-10 rounded-full bg-brand-accent text-gray-900 font-semibold flex items-center justify-center"
+                >
+                  MS
+                </div>
+                <div>
+                  <p class="font-semibold text-gray-900 text-sm">
+                    Mariana Silva
+                  </p>
+                  <p class="text-xs text-gray-500">Designer Freelancer</p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="p-6 sm:p-8 bg-gray-50 rounded-2xl border border-gray-200 space-y-4 reveal"
+            >
+              <div
+                class="flex text-yellow-500 text-lg sm:text-xl"
+                aria-label="5 de 5 estrelas"
+              >
+                ★★★★★
+              </div>
+              <p
+                class="text-gray-600 font-normal italic text-sm sm:text-base leading-relaxed"
+              >
+                "Cartão sem anuidade com limite justo e integração perfeita com
+                Apple Pay. Não abro mão de usar no meu dia a dia."
+              </p>
+              <div
+                class="pt-4 border-t border-gray-200 flex items-center gap-3"
+              >
+                <div
+                  class="w-10 h-10 rounded-full bg-slate-700 text-white font-semibold flex items-center justify-center"
+                >
+                  FA
+                </div>
+                <div>
+                  <p class="font-semibold text-gray-900 text-sm">
+                    Felipe Almeida
+                  </p>
+                  <p class="text-xs text-gray-500">Engenheiro de Software</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="faq"
+        class="py-20 sm:py-24 px-4 sm:px-16 bg-gray-100 border-t border-gray-200"
+      >
+        <div class="max-w-4xl mx-auto space-y-8">
+          <div class="text-center space-y-3 sm:space-y-4 reveal">
+            <h2 class="text-3xl sm:text-5xl font-bold text-gray-900">
+              Perguntas Frequentes
+            </h2>
+            <p class="text-base sm:text-xl text-gray-600 font-normal">
+              Tire suas dúvidas antes de abrir sua conta gratuita.
+            </p>
+          </div>
+
+          <div class="space-y-4 reveal">
+            <div
+              class="bg-white rounded-xl border border-gray-200 overflow-hidden"
+            >
+              <button
+                aria-expanded="false"
+                aria-controls="faq-ans-1"
+                id="faq-btn-1"
+                class="faq-btn w-full p-5 sm:p-6 text-left font-medium text-base sm:text-lg text-gray-800 flex justify-between items-center hover:bg-gray-50 transition cursor-pointer"
+              >
+                <span>A conta FinNova tem taxa de manutenção?</span>
+                <span
+                  class="faq-icon text-xl sm:text-2xl font-light text-gray-500"
+                  aria-hidden="true"
+                  >+</span
+                >
+              </button>
+              <div
+                id="faq-ans-1"
+                role="region"
+                aria-labelledby="faq-btn-1"
+                class="faq-answer hidden px-5 sm:px-6 pb-5 sm:pb-6 text-gray-600 font-normal text-sm sm:text-base leading-relaxed border-t border-gray-100 pt-4"
+              >
+                Não! A abertura e manutenção da sua conta pessoal ou empresarial
+                são 100% gratuitas, sem mensalidades nem taxas ocultas.
+              </div>
+            </div>
+
+            <div
+              class="bg-white rounded-xl border border-gray-200 overflow-hidden"
+            >
+              <button
+                aria-expanded="false"
+                aria-controls="faq-ans-2"
+                id="faq-btn-2"
+                class="faq-btn w-full p-5 sm:p-6 text-left font-medium text-base sm:text-lg text-gray-800 flex justify-between items-center hover:bg-gray-50 transition cursor-pointer"
+              >
+                <span>Como funciona o rendimento automático?</span>
+                <span
+                  class="faq-icon text-xl sm:text-2xl font-light text-gray-500"
+                  aria-hidden="true"
+                  >+</span
+                >
+              </button>
+              <div
+                id="faq-ans-2"
+                role="region"
+                aria-labelledby="faq-btn-2"
+                class="faq-answer hidden px-5 sm:px-6 pb-5 sm:pb-6 text-gray-600 font-normal text-sm sm:text-base leading-relaxed border-t border-gray-100 pt-4"
+              >
+                Basta manter o saldo em conta. Todo o valor parado rende
+                automaticamente 100% do CDI todos os dias úteis, com liquidez
+                diária para resgate a qualquer momento.
+              </div>
+            </div>
+
+            <div
+              class="bg-white rounded-xl border border-gray-200 overflow-hidden"
+            >
+              <button
+                aria-expanded="false"
+                aria-controls="faq-ans-3"
+                id="faq-btn-3"
+                class="faq-btn w-full p-5 sm:p-6 text-left font-medium text-base sm:text-lg text-gray-800 flex justify-between items-center hover:bg-gray-50 transition cursor-pointer"
+              >
+                <span>Quais os documentos necessários para abrir a conta?</span>
+                <span
+                  class="faq-icon text-xl sm:text-2xl font-light text-gray-500"
+                  aria-hidden="true"
+                  >+</span
+                >
+              </button>
+              <div
+                id="faq-ans-3"
+                role="region"
+                aria-labelledby="faq-btn-3"
+                class="faq-answer hidden px-5 sm:px-6 pb-5 sm:pb-6 text-gray-600 font-normal text-sm sm:text-base leading-relaxed border-t border-gray-100 pt-4"
+              >
+                Apenas um documento oficial com foto (RG ou CNH) e seu
+                smartphone. O processo leva menos de 5 minutos direto no
+                aplicativo.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+      <div
+        id="chat-window"
+        class="hidden w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden mb-4 transition-all duration-300 transform scale-95 origin-bottom-right"
+        role="dialog"
+        aria-labelledby="chat-header-title"
+      >
+        <div
+          class="bg-brand-dark text-white p-4 flex justify-between items-center"
+        >
+          <div class="flex items-center gap-3">
+            <div class="relative">
+              <div
+                class="w-9 h-9 rounded-full bg-brand-accent text-gray-900 font-bold flex items-center justify-center text-sm"
+              >
+                💬
+              </div>
+              <span
+                class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 border-2 border-brand-dark rounded-full"
+              ></span>
+            </div>
+            <div>
+              <h3
+                id="chat-header-title"
+                class="font-bold text-sm leading-tight"
+              >
+                Suporte FinNova
+              </h3>
+              <p class="text-[11px] text-gray-300">
+                Atendimento Online • Resposta em minutos
+              </p>
+            </div>
+          </div>
+          <button
+            id="btn-close-chat"
+            aria-label="Fechar atendimento online"
+            class="text-gray-300 hover:text-white text-xl p-1 focus:outline-none"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div
+          id="chat-messages"
+          class="p-4 h-72 overflow-y-auto space-y-3 bg-gray-50 text-xs sm:text-sm"
+        >
+          <div class="flex items-start gap-2">
+            <div
+              class="w-7 h-7 rounded-full bg-brand-dark text-white flex items-center justify-center text-xs font-bold shrink-0"
+            >
+              FN
+            </div>
+            <div
+              class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm border border-gray-200 text-gray-800 max-w-[80%]"
+            >
+              Olá! 👋 Seja bem-vindo ao atendimento online FinNova. Como podemos
+              te ajudar hoje?
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="px-4 py-2 bg-white border-t border-gray-100 flex gap-2 overflow-x-auto text-xs scrollbar-none"
+        >
+          <button
+            class="chat-quick-btn shrink-0 px-3 py-1.5 bg-gray-100 hover:bg-brand-accent/20 hover:text-brand-dark rounded-full transition text-gray-700"
+          >
+            Como abrir conta?
+          </button>
+          <button
+            class="chat-quick-btn shrink-0 px-3 py-1.5 bg-gray-100 hover:bg-brand-accent/20 hover:text-brand-dark rounded-full transition text-gray-700"
+          >
+            Falar com Atendente
+          </button>
+          <button
+            class="chat-quick-btn shrink-0 px-3 py-1.5 bg-gray-100 hover:bg-brand-accent/20 hover:text-brand-dark rounded-full transition text-gray-700"
+          >
+            Segurança do App
+          </button>
+        </div>
+
+        <form
+          id="chat-form"
+          class="p-3 bg-white border-t border-gray-200 flex gap-2"
+        >
+          <input
+            type="text"
+            id="chat-input"
+            placeholder="Digite sua mensagem..."
+            required
+            class="flex-1 px-3 py-2 text-xs sm:text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-accent outline-none"
+          />
+          <button
+            type="submit"
+            class="px-3 py-2 bg-brand-accent text-gray-900 rounded-lg font-semibold hover:brightness-95 transition text-xs sm:text-sm shrink-0 flex items-center gap-1"
+          >
+            <span>Enviar</span>
+          </button>
+        </form>
+      </div>
+
+      <button
+        id="btn-toggle-chat"
+        aria-expanded="false"
+        aria-label="Abrir Atendimento Online"
+        class="bg-brand-dark text-white p-4 rounded-full shadow-2xl hover:bg-slate-800 transition-all transform hover:scale-105 active:scale-95 flex items-center gap-3 border-2 border-brand-accent focus:outline-none"
+      >
+        <span class="relative flex h-3 w-3">
+          <span
+            class="online-pulse absolute inline-flex h-full w-full rounded-full bg-brand-accent opacity-75"
+          ></span>
+          <span
+            class="relative inline-flex rounded-full h-3 w-3 bg-brand-accent"
+          ></span>
+        </span>
+        <span class="text-sm font-semibold pr-1">Atendimento Online</span>
+        <svg class="w-6 h-6 fill-current text-brand-accent" viewBox="0 0 24 24">
+          <path
+            d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.2L4 17.2V4h16v12z"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <footer
+      id="footer"
+      class="bg-white text-gray-600 border-t border-gray-300 px-6 sm:px-16 pt-16 pb-10"
+    >
+      <div
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16 max-w-[1600px] mx-auto"
+      >
+        <div class="space-y-4">
+          <div class="text-3xl font-bold tracking-tight text-gray-900">
+            Fin<span class="text-brand-accent">Nova</span>
+          </div>
+          <p class="text-sm font-normal leading-relaxed text-gray-600">
+            FinNova Soluções Financeiras S.A.<br />CNPJ 00.000.000/0001-00
+          </p>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold mb-6 text-gray-900">Pra Você</h3>
+          <ul class="space-y-3 text-base font-normal">
+            <li>
+              <a href="#produtos" class="hover:underline text-gray-700"
+                >Conta Corrente</a
+              >
+            </li>
+            <li>
+              <a href="#produtos" class="hover:underline text-gray-700"
+                >Cartões</a
+              >
+            </li>
+            <li>
+              <a href="#simulador" class="hover:underline text-gray-700"
+                >Empréstimos & Rendimento</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold mb-6 text-gray-900">
+            Para Empresas
+          </h3>
+          <ul class="space-y-3 text-base font-normal">
+            <li>
+              <a href="#produtos" class="hover:underline text-gray-700"
+                >Conta PJ</a
+              >
+            </li>
+            <li>
+              <a href="#produtos" class="hover:underline text-gray-700"
+                >Pix para Negócios</a
+              >
+            </li>
+            <li>
+              <a href="#produtos" class="hover:underline text-gray-700"
+                >Gestão de Cobrança</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold mb-6 text-gray-900">
+            Segurança & LGPD
+          </h3>
+          <ul class="space-y-3 text-base font-normal">
+            <li>
+              <a href="#diferenciais" class="hover:underline text-gray-700"
+                >Privacidade</a
+              >
+            </li>
+            <li>
+              <a href="#diferenciais" class="hover:underline text-gray-700"
+                >Dicas de Segurança</a
+              >
+            </li>
+            <li>
+              <a href="#faq" class="hover:underline text-gray-700"
+                >Central de Ajuda</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div
+        class="border-t border-gray-200 pt-8 text-center text-sm font-normal text-gray-600"
+      >
+        © 2026 FinNova Soluções Financeiras. Projeto demonstrativo para
+        portfólio.
+      </div>
+    </footer>
+  </body>
+</htm
