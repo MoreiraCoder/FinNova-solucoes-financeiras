@@ -181,7 +181,7 @@ export function Ferramentas() {
               </div>
               <div className={`${corCartao} text-white rounded-3xl p-6 sm:p-7 min-h-56 sm:min-h-64 flex flex-col justify-between shadow-2xl transition-colors`}>
                 <div className="flex justify-between"><strong className="text-2xl">Fin<span className="text-brand-accent">Nova</span></strong><span>{cartaoBloqueado ? "Bloqueado" : "Ativo"}</span></div>
-                <div><p className="tracking-[0.25em] text-lg">•••• 4821</p><p className="mt-4 font-semibold">DAVI DEMO</p></div>
+                <div><p className="tracking-[0.25em] text-lg">•••• 4821</p><p className="mt-4 font-semibold">CLIENTE FINNOVA</p></div>
                 <button type="button" onClick={() => setCartaoBloqueado((atual) => !atual)} className="self-start px-5 py-2.5 bg-white text-gray-900 font-bold rounded-xl cursor-pointer">
                   {cartaoBloqueado ? "Desbloquear cartão" : "Bloquear cartão"}
                 </button>

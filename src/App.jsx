@@ -262,6 +262,33 @@ export default function App() {
   const mensagensRef = useRef(null);
   const chatTimerRef = useRef(null);
 
+  // Conta demo entra no histórico do navegador: os botões laterais do
+  // mouse (voltar/avançar) e o voltar do celular alternam entre a
+  // landing e o dashboard, igual a uma navegação de verdade.
+  function entrarDemo() {
+    if (window.history.state?.finnova !== "dashboard") {
+      window.history.pushState({ finnova: "dashboard" }, "");
+    }
+    setLogado(true);
+  }
+
+  function sairDemo() {
+    if (window.history.state?.finnova === "dashboard") {
+      window.history.back();
+    } else {
+      setLogado(false);
+    }
+  }
+
+  useEffect(() => {
+    function aoNavegar(evento) {
+      setLogado(evento.state?.finnova === "dashboard");
+      window.scrollTo({ top: 0 });
+    }
+    window.addEventListener("popstate", aoNavegar);
+    return () => window.removeEventListener("popstate", aoNavegar);
+  }, []);
+
   // Efeito de digitação do título (era o typewriter do script.js).
   useEffect(() => {
     let i = 0;
@@ -345,7 +372,7 @@ export default function App() {
     // Qualquer preenchimento abre a conta fictícia do Dashboard.
     e.currentTarget.reset();
     setFeedbackLogin("");
-    setLogado(true);
+    entrarDemo();
     window.scrollTo({ top: 0 });
   }
 
@@ -374,7 +401,7 @@ export default function App() {
         palavras: ["dashboard", "conta demo", "entrar", "login", "acessar"],
         resposta: "Entrando na conta demo. Lá dentro tem saldo, extrato, Pix, cartão e investimentos funcionando.",
         acao: () => {
-          setLogado(true);
+          entrarDemo();
           window.scrollTo({ top: 0 });
         },
       },
@@ -460,7 +487,7 @@ export default function App() {
 
   const atalhosBusca = [
     ["Abrir conta demo", () => setModalAberto(true), "cadastro criar conta pj empresa"],
-    ["Entrar na conta demo", () => { setLogado(true); window.scrollTo({ top: 0 }); }, "dashboard login acessar saldo extrato"],
+    ["Entrar na conta demo", () => { entrarDemo(); window.scrollTo({ top: 0 }); }, "dashboard login acessar saldo extrato"],
     ["Produtos", () => rolarPara("produtos"), "pix cartao pj rendimento"],
     ["Como funciona", () => rolarPara("como-funciona"), "etapas abrir investir"],
     ["Simulador de rendimento", () => rolarPara("simulador"), "cdi investir poupanca ir aporte"],
@@ -478,7 +505,7 @@ export default function App() {
   );
 
   if (logado) {
-    return <Dashboard aoSair={() => setLogado(false)} />;
+    return <Dashboard aoSair={sairDemo} />;
   }
 
   return (
@@ -575,7 +602,7 @@ export default function App() {
           aoFechar={() => setModalAberto(false)}
           aoEntrarDemo={() => {
             setModalAberto(false);
-            setLogado(true);
+            entrarDemo();
             window.scrollTo({ top: 0 });
           }}
         />
@@ -612,7 +639,7 @@ export default function App() {
 
           <MockupDashboard
             aoEntrar={() => {
-              setLogado(true);
+              entrarDemo();
               window.scrollTo({ top: 0 });
             }}
           />
@@ -693,7 +720,7 @@ export default function App() {
               type="button"
               onClick={() => {
                 setFeedbackLogin("");
-                setLogado(true);
+                entrarDemo();
                 window.scrollTo({ top: 0 });
               }}
               className="w-full py-3 mt-3 border-2 border-brand-dark text-brand-dark font-semibold text-sm rounded-lg hover:bg-brand-dark hover:text-white transition cursor-pointer"
@@ -844,7 +871,7 @@ export default function App() {
           </div>
         </section>
 
-        <ComoFunciona aoAbrirCadastro={() => setModalAberto(true)} aoEntrarDemo={() => { setLogado(true); window.scrollTo({ top: 0 }); }} />
+        <ComoFunciona aoAbrirCadastro={() => setModalAberto(true)} aoEntrarDemo={() => { entrarDemo(); window.scrollTo({ top: 0 }); }} />
 
         <Simulador />
 
