@@ -1,6 +1,10 @@
 import { useMemo, useState } from "react";
 
-
+// Dashboard demonstrativo do FinNova.
+// Tudo aqui é dado fictício guardado em estado local do React:
+// nenhum Pix é enviado, nenhum dado sai do navegador.
+// Quando a API em Go + PostgreSQL existir, os arrays abaixo
+// viram respostas da API e as funções de ação viram chamadas HTTP.
 
 const moeda = (valor) =>
   valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -167,7 +171,7 @@ export default function Dashboard({ aoSair }) {
                 )}
               </button>
               {avisosAbertos && (
-                <div className="absolute right-0 mt-2 w-80 max-w-[85vw] bg-white text-gray-800 rounded-2xl shadow-2xl border border-gray-200 overflow-hidden z-50">
+                <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] max-w-80 bg-white text-gray-800 rounded-2xl shadow-2xl border border-gray-200 overflow-hidden z-50">
                   <div className="p-4 border-b border-gray-100 flex items-center justify-between">
                     <p className="font-bold text-sm">Notificações</p>
                     <button
@@ -192,7 +196,7 @@ export default function Dashboard({ aoSair }) {
               )}
             </div>
             <div className="hidden sm:block text-right">
-              <p className="text-sm font-semibold leading-tight">Davi Demo</p>
+              <p className="text-sm font-semibold leading-tight">Cliente FinNova</p>
               <p className="text-xs text-gray-300">Ag. 0001 • Conta 12345-6</p>
             </div>
             <button
@@ -236,11 +240,11 @@ export default function Dashboard({ aoSair }) {
         {aba === "visao" && (
           <>
             <section className="grid md:grid-cols-3 gap-4 sm:gap-6">
-              <div className="md:col-span-2 bg-brand-dark text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+              <div className="md:col-span-2 bg-brand-dark text-white rounded-3xl p-5 sm:p-8 shadow-lg">
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <p className="text-sm text-gray-300">Saldo disponível</p>
-                    <p className="text-3xl sm:text-5xl font-extrabold mt-2">
+                    <p className="text-[28px] leading-tight sm:text-5xl font-extrabold mt-2 break-words">
                       {saldoVisivel ? moeda(saldo) : "R$ ••••••"}
                     </p>
                     <p className="text-sm text-brand-accent mt-2">
@@ -282,18 +286,18 @@ export default function Dashboard({ aoSair }) {
               </div>
 
               <div className="space-y-4 sm:space-y-6">
-                <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm">
+                <div className="bg-white rounded-3xl p-5 sm:p-6 border border-gray-200 shadow-sm">
                   <p className="text-sm text-gray-500">Entradas recentes</p>
                   <p className="text-2xl font-bold text-green-700 mt-1">+ {moeda(entradasMes)}</p>
                 </div>
-                <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm">
+                <div className="bg-white rounded-3xl p-5 sm:p-6 border border-gray-200 shadow-sm">
                   <p className="text-sm text-gray-500">Saídas recentes</p>
                   <p className="text-2xl font-bold text-red-600 mt-1">- {moeda(saidasMes)}</p>
                 </div>
               </div>
             </section>
 
-            <section className="bg-white rounded-3xl border border-gray-200 shadow-sm p-6 sm:p-8">
+            <section className="bg-white rounded-3xl border border-gray-200 shadow-sm p-5 sm:p-8">
               <div className="flex items-center justify-between gap-4 mb-4">
                 <h2 className="text-xl font-bold text-gray-900">Últimas movimentações</h2>
                 <button
@@ -310,7 +314,7 @@ export default function Dashboard({ aoSair }) {
         )}
 
         {aba === "extrato" && (
-          <section className="bg-white rounded-3xl border border-gray-200 shadow-sm p-6 sm:p-8">
+          <section className="bg-white rounded-3xl border border-gray-200 shadow-sm p-5 sm:p-8">
             <h2 className="text-2xl font-bold text-gray-900">Extrato</h2>
             <div className="grid sm:grid-cols-[1fr_auto] gap-3 mt-6">
               <input
@@ -351,7 +355,7 @@ export default function Dashboard({ aoSair }) {
         )}
 
         {aba === "pix" && (
-          <section className="max-w-2xl mx-auto bg-white rounded-3xl border border-gray-200 shadow-sm p-6 sm:p-8">
+          <section className="max-w-2xl mx-auto bg-white rounded-3xl border border-gray-200 shadow-sm p-5 sm:p-8">
             <h2 className="text-2xl font-bold text-gray-900">Pix demonstrativo</h2>
             <p className="text-gray-600 mt-1">
               O fluxo inteiro funciona aqui dentro: revisar, confirmar e cair no extrato.
@@ -478,7 +482,7 @@ export default function Dashboard({ aoSair }) {
         {aba === "cartao" && (
           <section className="grid lg:grid-cols-2 gap-6 items-start">
             <div
-              className={`rounded-3xl p-6 sm:p-8 text-white shadow-lg transition ${
+              className={`rounded-3xl p-5 sm:p-8 text-white shadow-lg transition ${
                 cartaoBloqueado ? "bg-slate-500" : "bg-brand-dark"
               }`}
             >
@@ -496,7 +500,7 @@ export default function Dashboard({ aoSair }) {
               <div className="flex justify-between gap-4 mt-8 text-sm">
                 <div>
                   <p className="text-gray-300 text-xs uppercase">Titular</p>
-                  <p className="font-semibold">DAVI DEMO</p>
+                  <p className="font-semibold">CLIENTE FINNOVA</p>
                 </div>
                 <div>
                   <p className="text-gray-300 text-xs uppercase">Validade</p>
@@ -509,7 +513,7 @@ export default function Dashboard({ aoSair }) {
               </div>
             </div>
 
-            <div className="bg-white rounded-3xl border border-gray-200 shadow-sm p-6 sm:p-8 space-y-6">
+            <div className="bg-white rounded-3xl border border-gray-200 shadow-sm p-5 sm:p-8 space-y-6">
               <div>
                 <div className="flex justify-between text-sm">
                   <span className="text-gray-500">Fatura atual</span>
@@ -583,9 +587,9 @@ export default function Dashboard({ aoSair }) {
 
         {aba === "investimentos" && (
           <section className="grid lg:grid-cols-5 gap-6 items-start">
-            <div className="lg:col-span-3 bg-white rounded-3xl border border-gray-200 shadow-sm p-6 sm:p-8">
+            <div className="lg:col-span-3 bg-white rounded-3xl border border-gray-200 shadow-sm p-5 sm:p-8">
               <p className="text-sm text-gray-500">Total investido</p>
-              <p className="text-4xl font-extrabold text-brand-dark mt-1">{moeda(investido)}</p>
+              <p className="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-1 break-words">{moeda(investido)}</p>
               <p className="text-sm text-green-700 mt-2">
                 + {moeda(investido * 0.0089)} nos últimos 30 dias (demonstração)
               </p>
@@ -614,7 +618,7 @@ export default function Dashboard({ aoSair }) {
 
             <form
               onSubmit={aplicarInvestimento}
-              className="lg:col-span-2 bg-white rounded-3xl border border-gray-200 shadow-sm p-6 sm:p-8 space-y-4"
+              className="lg:col-span-2 bg-white rounded-3xl border border-gray-200 shadow-sm p-5 sm:p-8 space-y-4"
             >
               <h2 className="text-xl font-bold text-gray-900">Nova aplicação</h2>
               {investErro && (

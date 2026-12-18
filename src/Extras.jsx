@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 
-
+// Seções extras do FinNova: tudo clicável, tudo demonstrativo.
+// Nenhum dado sai do navegador. Preferências de acessibilidade e cookies
+// ficam só no localStorage, sem informação pessoal.
 
 const moeda = (valor) =>
   valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -56,11 +58,11 @@ export function ComoFunciona({ aoAbrirCadastro, aoEntrarDemo }) {
   const [ativo, setAtivo] = useState(passos[0]);
 
   return (
-    <section id="como-funciona" className="py-20 sm:py-24 px-4 sm:px-16 bg-white border-y border-gray-200 scroll-mt-24">
+    <section id="como-funciona" className="py-16 sm:py-24 px-4 sm:px-16 bg-white border-y border-gray-200 scroll-mt-24">
       <div className="max-w-[1800px] mx-auto">
         <TituloSecao titulo="Como funciona" texto="Escolhe uma etapa. Cada uma leva direto para a função funcionando, não para uma página morta." />
         <div className="grid lg:grid-cols-5 gap-6">
-          <div className="lg:col-span-2 grid sm:grid-cols-2 lg:grid-cols-1 gap-3" role="tablist" aria-label="Etapas da conta">
+          <div className="lg:col-span-2 grid grid-cols-2 lg:grid-cols-1 gap-3" role="tablist" aria-label="Etapas da conta">
             {passos.map((passo, indice) => (
               <button
                 key={passo.id}
@@ -68,14 +70,14 @@ export function ComoFunciona({ aoAbrirCadastro, aoEntrarDemo }) {
                 role="tab"
                 aria-selected={ativo.id === passo.id}
                 onClick={() => setAtivo(passo)}
-                className={`text-left p-5 rounded-2xl border transition cursor-pointer ${ativo.id === passo.id ? "bg-brand-dark text-white border-brand-dark" : "bg-gray-50 border-gray-200 hover:border-brand-accent"}`}
+                className={`text-left p-4 sm:p-5 rounded-2xl border transition cursor-pointer ${ativo.id === passo.id ? "bg-brand-dark text-white border-brand-dark" : "bg-gray-50 border-gray-200 hover:border-brand-accent"}`}
               >
                 <span className="text-sm font-bold text-brand-accent">0{indice + 1}</span>
-                <span className="block text-xl font-bold mt-1">{passo.rotulo}</span>
+                <span className="block text-base sm:text-xl font-bold mt-1">{passo.rotulo}</span>
               </button>
             ))}
           </div>
-          <article className="lg:col-span-3 bg-gray-50 border border-gray-200 rounded-3xl p-6 sm:p-10">
+          <article className="lg:col-span-3 bg-gray-50 border border-gray-200 rounded-3xl p-5 sm:p-10">
             <h3 className="text-2xl sm:text-4xl font-bold text-gray-900">{ativo.titulo}</h3>
             <p className="text-gray-600 text-base sm:text-lg mt-4 leading-relaxed">{ativo.texto}</p>
             <ul className="grid sm:grid-cols-3 gap-3 mt-8">
@@ -149,7 +151,7 @@ export function Ferramentas() {
   ];
 
   return (
-    <section id="ferramentas" className="py-20 sm:py-24 px-4 sm:px-16 bg-gray-100 scroll-mt-24">
+    <section id="ferramentas" className="py-16 sm:py-24 px-4 sm:px-16 bg-gray-100 scroll-mt-24">
       <div className="max-w-[1800px] mx-auto">
         <TituloSecao titulo="Ferramentas para mexer agora" texto="Calculadora, QR demonstrativo, economia para empresa e meta financeira. Tudo responde na hora." />
         <div className="flex gap-2 overflow-x-auto pb-3 scrollbar-none" role="tablist" aria-label="Ferramentas financeiras">
@@ -160,14 +162,14 @@ export function Ferramentas() {
           ))}
         </div>
 
-        <div className="bg-white border border-gray-200 rounded-3xl shadow-xl p-6 sm:p-10 mt-4">
+        <div className="bg-white border border-gray-200 rounded-3xl shadow-xl p-5 sm:p-10 mt-4">
           {aba === "cartao" && (
             <div className="grid lg:grid-cols-2 gap-10 items-center">
               <div>
                 <h3 className="text-2xl sm:text-3xl font-bold">Quanto teu cartão devolve?</h3>
                 <label htmlFor="gasto-cartao" className="flex justify-between font-semibold mt-8 mb-2"><span>Gasto mensal</span><span className="text-brand-dark">{moeda(gasto)}</span></label>
                 <input id="gasto-cartao" type="range" min="0" max="20000" step="100" value={gasto} onChange={(e) => setGasto(Number(e.target.value))} className="w-full accent-brand-accent" />
-                <div className="grid grid-cols-2 gap-4 mt-8">
+                <div className="grid min-[420px]:grid-cols-2 gap-4 mt-8">
                   <div className="bg-brand-accent/10 border border-brand-accent/30 rounded-2xl p-5"><p className="text-sm text-gray-600">Cashback mensal estimado</p><p className="text-2xl font-extrabold text-brand-dark mt-1">{moeda(cashback)}</p></div>
                   <div className="bg-gray-50 border border-gray-200 rounded-2xl p-5"><p className="text-sm text-gray-600">Em 12 meses</p><p className="text-2xl font-extrabold mt-1">{moeda(cashback * 12)}</p></div>
                 </div>
@@ -177,7 +179,7 @@ export function Ferramentas() {
                   ))}
                 </div>
               </div>
-              <div className={`${corCartao} text-white rounded-3xl p-7 min-h-64 flex flex-col justify-between shadow-2xl transition-colors`}>
+              <div className={`${corCartao} text-white rounded-3xl p-6 sm:p-7 min-h-56 sm:min-h-64 flex flex-col justify-between shadow-2xl transition-colors`}>
                 <div className="flex justify-between"><strong className="text-2xl">Fin<span className="text-brand-accent">Nova</span></strong><span>{cartaoBloqueado ? "Bloqueado" : "Ativo"}</span></div>
                 <div><p className="tracking-[0.25em] text-lg">•••• 4821</p><p className="mt-4 font-semibold">DAVI DEMO</p></div>
                 <button type="button" onClick={() => setCartaoBloqueado((atual) => !atual)} className="self-start px-5 py-2.5 bg-white text-gray-900 font-bold rounded-xl cursor-pointer">
@@ -209,8 +211,8 @@ export function Ferramentas() {
                 <p className="text-gray-600 mt-6">Comparando tarifa tradicional fictícia de R$ 3,50 com R$ 1,49 por boleto emitido.</p>
               </div>
               <div className="grid sm:grid-cols-2 gap-4">
-                <div className="bg-brand-accent/10 border border-brand-accent/30 rounded-3xl p-7"><p className="text-gray-600">Economia mensal</p><p className="text-4xl font-extrabold text-brand-dark mt-2">{moeda(economiaBoletos)}</p></div>
-                <div className="bg-brand-dark text-white rounded-3xl p-7"><p className="text-gray-300">Economia anual</p><p className="text-4xl font-extrabold text-brand-accent mt-2">{moeda(economiaBoletos * 12)}</p></div>
+                <div className="bg-brand-accent/10 border border-brand-accent/30 rounded-3xl p-6 sm:p-7"><p className="text-gray-600">Economia mensal</p><p className="text-3xl sm:text-4xl break-words font-extrabold text-brand-dark mt-2">{moeda(economiaBoletos)}</p></div>
+                <div className="bg-brand-dark text-white rounded-3xl p-6 sm:p-7"><p className="text-gray-300">Economia anual</p><p className="text-3xl sm:text-4xl break-words font-extrabold text-brand-accent mt-2">{moeda(economiaBoletos * 12)}</p></div>
               </div>
             </div>
           )}
@@ -227,8 +229,8 @@ export function Ferramentas() {
                   <div key={id}><label htmlFor={id} className="flex justify-between font-semibold mb-2"><span>{rotulo}</span><span className="text-brand-dark">{exibicao}</span></label><input id={id} type="range" min={min} max={max} step={step} value={valor} onChange={(e) => mudar(Number(e.target.value))} className="w-full accent-brand-accent" /></div>
                 ))}
               </div>
-              <div className="mt-8 bg-brand-dark text-white rounded-3xl p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div><p className="text-gray-300">Aporte mensal necessário, sem contar rendimento</p><p className="text-4xl font-extrabold text-brand-accent mt-1">{moeda(aporteMeta)}</p></div>
+              <div className="mt-8 bg-brand-dark text-white rounded-3xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div><p className="text-gray-300">Aporte mensal necessário, sem contar rendimento</p><p className="text-3xl sm:text-4xl font-extrabold text-brand-accent mt-1 break-words">{moeda(aporteMeta)}</p></div>
                 <div className="w-full sm:w-72"><div className="flex justify-between text-sm mb-2"><span>Progresso</span><span>{Math.min(100, Math.round((guardado / meta) * 100))}%</span></div><div className="h-3 bg-white/20 rounded-full overflow-hidden"><div className="h-full bg-brand-accent transition-all" style={{ width: `${Math.min(100, (guardado / meta) * 100)}%` }} /></div></div>
               </div>
             </div>
@@ -245,7 +247,7 @@ export function Tarifas({ aoAbrirCadastro }) {
     ? [["Manutenção da conta", "Grátis", "R$ 25/mês"], ["Pix", "Ilimitado e grátis", "Grátis"], ["Cartão", "Sem anuidade", "R$ 35/mês"], ["Saques", "4 grátis/mês", "R$ 7 por saque"], ["Rendimento", "100% do CDI", "Poupança"]]
     : [["Manutenção PJ", "Grátis", "R$ 89/mês"], ["Boleto emitido", "R$ 1,49", "R$ 3,50"], ["Pix PJ", "Grátis", "R$ 4,50"], ["Maquininha", "Taxa a partir de 1,99%", "A partir de 2,99%"], ["Extrato OFX", "Grátis", "Pago em alguns planos"]];
   return (
-    <section id="tarifas" className="py-20 sm:py-24 px-4 sm:px-16 bg-white scroll-mt-24">
+    <section id="tarifas" className="py-16 sm:py-24 px-4 sm:px-16 bg-white scroll-mt-24">
       <div className="max-w-6xl mx-auto">
         <TituloSecao titulo="Tarifas sem letra miúda" texto="Compara pessoa física e empresa. Valores demonstrativos para mostrar a experiência completa." />
         <div className="flex justify-center gap-2 mb-8">
@@ -254,9 +256,9 @@ export function Tarifas({ aoAbrirCadastro }) {
           ))}
         </div>
         <div className="overflow-x-auto rounded-3xl border border-gray-200 shadow-xl">
-          <table className="w-full min-w-[640px] text-left">
-            <thead className="bg-brand-dark text-white"><tr><th className="p-5">Serviço</th><th className="p-5 text-brand-accent">FinNova</th><th className="p-5">Banco tradicional</th></tr></thead>
-            <tbody>{linhas.map(([servico, finnova, banco], indice) => <tr key={servico} className={indice % 2 ? "bg-gray-50" : "bg-white"}><th className="p-5 font-semibold">{servico}</th><td className="p-5 font-bold text-brand-dark">{finnova}</td><td className="p-5 text-gray-600">{banco}</td></tr>)}</tbody>
+          <table className="w-full min-w-[560px] text-left">
+            <thead className="bg-brand-dark text-white"><tr><th className="p-4 sm:p-5">Serviço</th><th className="p-5 text-brand-accent">FinNova</th><th className="p-4 sm:p-5">Banco tradicional</th></tr></thead>
+            <tbody>{linhas.map(([servico, finnova, banco], indice) => <tr key={servico} className={indice % 2 ? "bg-gray-50" : "bg-white"}><th className="p-4 sm:p-5 font-semibold">{servico}</th><td className="p-4 sm:p-5 font-bold text-brand-dark">{finnova}</td><td className="p-4 sm:p-5 text-gray-600">{banco}</td></tr>)}</tbody>
           </table>
         </div>
         <div className="text-center mt-8"><button type="button" onClick={aoAbrirCadastro} className="px-7 py-3.5 bg-brand-accent text-gray-900 font-bold rounded-xl cursor-pointer">Abrir conta sem tarifa escondida</button></div>
@@ -276,12 +278,12 @@ export function Seguranca() {
   const [marcados, setMarcados] = useState([]);
   const pontuacao = Math.round((marcados.length / itens.length) * 100);
   return (
-    <section id="seguranca" className="py-20 sm:py-24 px-4 sm:px-16 bg-brand-dark text-white scroll-mt-24">
+    <section id="seguranca" className="py-16 sm:py-24 px-4 sm:px-16 bg-brand-dark text-white scroll-mt-24">
       <div className="max-w-[1800px] mx-auto grid lg:grid-cols-2 gap-12 items-center">
         <div>
           <h2 className="text-3xl sm:text-5xl font-bold">Central de segurança</h2>
           <p className="text-gray-300 text-lg mt-5 leading-relaxed">Marca o que tu já faz. A pontuação mostra onde tua conta está forte e onde ainda dá para melhorar.</p>
-          <div className="mt-10 bg-white/10 border border-white/15 rounded-3xl p-7">
+          <div className="mt-10 bg-white/10 border border-white/15 rounded-3xl p-6 sm:p-7">
             <div className="flex justify-between font-bold"><span>Tua pontuação</span><span className="text-brand-accent text-3xl">{pontuacao}%</span></div>
             <div className="h-4 bg-white/15 rounded-full mt-4 overflow-hidden"><div className="h-full bg-brand-accent transition-all duration-500" style={{ width: `${pontuacao}%` }} /></div>
             <p className="text-gray-300 mt-4">{pontuacao === 100 ? "Conta blindada no modo demonstrativo." : "Cada item marcado fecha uma porta para golpe."}</p>
@@ -291,7 +293,7 @@ export function Seguranca() {
           {itens.map(([titulo, texto]) => {
             const marcado = marcados.includes(titulo);
             return (
-              <button key={titulo} type="button" aria-pressed={marcado} onClick={() => setMarcados((atuais) => marcado ? atuais.filter((item) => item !== titulo) : [...atuais, titulo])} className={`w-full text-left p-5 rounded-2xl border transition cursor-pointer ${marcado ? "bg-brand-accent text-gray-900 border-brand-accent" : "bg-white/5 border-white/15 hover:bg-white/10"}`}>
+              <button key={titulo} type="button" aria-pressed={marcado} onClick={() => setMarcados((atuais) => marcado ? atuais.filter((item) => item !== titulo) : [...atuais, titulo])} className={`w-full text-left p-4 sm:p-5 rounded-2xl border transition cursor-pointer ${marcado ? "bg-brand-accent text-gray-900 border-brand-accent" : "bg-white/5 border-white/15 hover:bg-white/10"}`}>
                 <span className="font-bold text-lg">{marcado ? "✓" : "○"} {titulo}</span>
                 <span className={`block mt-1 ${marcado ? "text-gray-800" : "text-gray-300"}`}>{texto}</span>
               </button>
@@ -315,7 +317,7 @@ export function Conteudo() {
   const [artigo, setArtigo] = useState(null);
   const filtrados = categoria === "Todos" ? artigos : artigos.filter((item) => item.categoria === categoria);
   return (
-    <section id="conteudo" className="py-20 sm:py-24 px-4 sm:px-16 bg-gray-100 scroll-mt-24">
+    <section id="conteudo" className="py-16 sm:py-24 px-4 sm:px-16 bg-gray-100 scroll-mt-24">
       <div className="max-w-[1800px] mx-auto">
         <TituloSecao titulo="Aprende antes de decidir" texto="Guias curtos, filtráveis e abertos na própria página." />
         <div className="flex flex-wrap justify-center gap-2 mb-8">
@@ -325,7 +327,7 @@ export function Conteudo() {
         </div>
         <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
           {filtrados.map((item) => (
-            <article key={item.titulo} className="bg-white border border-gray-200 rounded-3xl p-7 flex flex-col">
+            <article key={item.titulo} className="bg-white border border-gray-200 rounded-3xl p-6 sm:p-7 flex flex-col">
               <span className="text-xs font-extrabold uppercase tracking-wider text-green-700">{item.categoria}</span>
               <h3 className="text-2xl font-bold mt-3">{item.titulo}</h3>
               <p className="text-gray-600 mt-3 flex-1">{item.resumo}</p>
@@ -336,7 +338,7 @@ export function Conteudo() {
       </div>
       {artigo && (
         <div className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="artigo-titulo" onClick={(e) => e.target === e.currentTarget && setArtigo(null)}>
-          <article className="bg-white rounded-3xl max-w-2xl w-full p-7 sm:p-10 relative">
+          <article className="bg-white rounded-3xl w-[calc(100vw-2rem)] max-w-2xl p-6 sm:p-10 relative max-h-[92dvh] overflow-y-auto">
             <button type="button" aria-label="Fechar artigo" onClick={() => setArtigo(null)} className="absolute top-4 right-5 text-3xl cursor-pointer">×</button>
             <span className="text-xs font-extrabold uppercase tracking-wider text-green-700">{artigo.categoria}</span>
             <h3 id="artigo-titulo" className="text-3xl font-bold mt-3">{artigo.titulo}</h3>
@@ -361,7 +363,7 @@ export function Carreiras() {
   const [enviado, setEnviado] = useState(false);
   const filtradas = area === "Todas" ? vagas : vagas.filter((item) => item.area === area);
   return (
-    <section id="carreiras" className="py-20 sm:py-24 px-4 sm:px-16 bg-white scroll-mt-24">
+    <section id="carreiras" className="py-16 sm:py-24 px-4 sm:px-16 bg-white scroll-mt-24">
       <div className="max-w-[1800px] mx-auto">
         <TituloSecao titulo="Trabalha com a gente" texto="Vagas demonstrativas com filtro por área e candidatura dentro da página." />
         <div className="flex flex-wrap justify-center gap-2 mb-8">
@@ -371,7 +373,7 @@ export function Carreiras() {
         </div>
         <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
           {filtradas.map((item) => (
-            <article key={item.titulo} className="border border-gray-200 rounded-3xl p-7 bg-gray-50 flex flex-col">
+            <article key={item.titulo} className="border border-gray-200 rounded-3xl p-6 sm:p-7 bg-gray-50 flex flex-col">
               <span className="text-xs font-extrabold uppercase tracking-wider text-green-700">{item.area}</span>
               <h3 className="text-2xl font-bold mt-3">{item.titulo}</h3>
               <p className="text-gray-600 mt-3 flex-1">{item.texto}</p>
@@ -383,7 +385,7 @@ export function Carreiras() {
       </div>
       {vaga && (
         <div className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="vaga-titulo" onClick={(e) => e.target === e.currentTarget && setVaga(null)}>
-          <div className="bg-white rounded-3xl max-w-lg w-full p-7 sm:p-9 relative">
+          <div className="bg-white rounded-3xl w-[calc(100vw-2rem)] max-w-lg p-6 sm:p-9 relative max-h-[92dvh] overflow-y-auto">
             <button type="button" aria-label="Fechar vaga" onClick={() => setVaga(null)} className="absolute top-4 right-5 text-3xl cursor-pointer">×</button>
             <span className="text-xs font-extrabold uppercase tracking-wider text-green-700">{vaga.area} · {vaga.local} · {vaga.nivel}</span>
             <h3 id="vaga-titulo" className="text-3xl font-bold mt-3">{vaga.titulo}</h3>
@@ -427,19 +429,19 @@ export function Acessibilidade() {
   }, [cookies]);
 
   return (
-    <section id="acessibilidade" className="py-20 sm:py-24 px-4 sm:px-16 bg-gray-100 scroll-mt-24">
+    <section id="acessibilidade" className="py-16 sm:py-24 px-4 sm:px-16 bg-gray-100 scroll-mt-24">
       <div className="max-w-6xl mx-auto">
         <TituloSecao titulo="Acessibilidade e preferências" texto="Ajusta a página ao teu jeito. As escolhas ficam salvas neste navegador." />
         <div className="grid md:grid-cols-2 gap-6">
-          <div className="bg-white border border-gray-200 rounded-3xl p-7">
+          <div className="bg-white border border-gray-200 rounded-3xl p-6 sm:p-7">
             <h3 className="text-2xl font-bold">Tamanho do texto</h3>
-            <div className="flex gap-2 mt-6">
+            <div className="grid grid-cols-4 gap-2 mt-6">
               {[90, 100, 110, 125].map((valor) => (
-                <button key={valor} type="button" aria-pressed={fonte === valor} onClick={() => setFonte(valor)} className={`px-4 py-3 rounded-xl border font-bold cursor-pointer ${fonte === valor ? "bg-brand-dark text-white" : "border-gray-300"}`}>{valor}%</button>
+                <button key={valor} type="button" aria-pressed={fonte === valor} onClick={() => setFonte(valor)} className={`px-2 sm:px-4 py-3 rounded-xl border font-bold cursor-pointer ${fonte === valor ? "bg-brand-dark text-white" : "border-gray-300"}`}>{valor}%</button>
               ))}
             </div>
           </div>
-          <div className="bg-white border border-gray-200 rounded-3xl p-7 space-y-3">
+          <div className="bg-white border border-gray-200 rounded-3xl p-6 sm:p-7 space-y-3">
             {[
               ["Alto contraste", contraste, setContraste],
               ["Reduzir movimento", movimento, setMovimento],
@@ -449,7 +451,7 @@ export function Acessibilidade() {
               </button>
             ))}
           </div>
-          <div className="bg-white border border-gray-200 rounded-3xl p-7 md:col-span-2">
+          <div className="bg-white border border-gray-200 rounded-3xl p-6 sm:p-7 md:col-span-2">
             <h3 className="text-2xl font-bold">Cookies</h3>
             <p className="text-gray-600 mt-2">Escolhe o nível permitido nesta demonstração.</p>
             <div className="flex flex-wrap gap-2 mt-6">

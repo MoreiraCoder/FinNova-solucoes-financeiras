@@ -1,5 +1,9 @@
 import { useMemo, useState } from "react";
 
+// Simulador de rendimento do FinNova.
+// Premissas demonstrativas, todas ajustáveis num lugar só:
+// CDI de 10,7% ao ano e poupança de 6,17% ao ano.
+// O aporte mensal entra no fim de cada mês, depois do rendimento.
 
 const CDI_ANUAL = 0.107;
 const POUPANCA_ANUAL = 0.0617;
@@ -110,8 +114,8 @@ export default function Simulador() {
   ];
 
   return (
-    <section id="simulador" className="py-20 sm:py-24 px-4 sm:px-16 bg-gray-100 scroll-mt-24">
-      <div className="max-w-7xl mx-auto bg-white p-6 sm:p-12 rounded-3xl shadow-xl border border-gray-200 reveal">
+    <section id="simulador" className="py-16 sm:py-24 px-4 sm:px-16 bg-gray-100 scroll-mt-24">
+      <div className="max-w-7xl mx-auto bg-white p-5 sm:p-12 rounded-3xl shadow-xl border border-gray-200 reveal">
         <div className="text-center mb-8 sm:mb-10 space-y-2 sm:space-y-3">
           <h2 className="text-2xl sm:text-4xl font-bold text-gray-900">
             Simulador de Rendimento

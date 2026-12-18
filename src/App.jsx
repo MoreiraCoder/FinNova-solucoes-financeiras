@@ -4,7 +4,19 @@ import Simulador from "./Simulador.jsx";
 import CadastroModal from "./CadastroModal.jsx";
 import { Acessibilidade, Carreiras, ComoFunciona, Conteudo, Ferramentas, Seguranca, Tarifas } from "./Extras.jsx";
 
-
+// FinNova convertido de HTML + Tailwind CDN + script.js para Vite + React.
+// O que era id + classe mexida na mão virou estado:
+// modal, FAQ, simulador, chat, cards de produto e feedbacks dos formulários.
+// O login abre o Dashboard.jsx, uma conta demonstrativa com dados fictícios:
+// saldo, extrato com busca/filtro, Pix completo, cartão e investimentos.
+// Simulador.jsx: aporte, período, % do CDI, gráfico e IR.
+// CadastroModal.jsx: cadastro em 3 etapas com máscara e validação.
+// O chat entende intenções e executa ações na página.
+// Extras.jsx: como funciona, ferramentas, tarifas, segurança,
+// conteúdo, carreiras, acessibilidade e preferências.
+// O hero usa mockup desenhado em JSX, sem depender de imagem externa.
+// Asset esperado na pasta public/ do projeto:
+//   public/img/moeda.png                    (favicon, no index.html)
 
 const produtos = [
   {
@@ -190,16 +202,16 @@ function Icone({ nome, className = "w-7 h-7" }) {
 function MockupDashboard({ aoEntrar }) {
   return (
     <div className="relative z-10 hidden xl:block xl:col-span-4 reveal" aria-label="Prévia da conta demo">
-      <div className="bg-white text-gray-800 rounded-3xl shadow-2xl p-6 rotate-1 hover:rotate-0 transition-transform duration-500">
+      <div className="bg-white text-gray-800 rounded-3xl shadow-2xl p-5 sm:p-6 rotate-0 sm:rotate-1 hover:rotate-0 transition-transform duration-500">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">Conta demo</p>
-            <p className="font-bold text-gray-900 mt-1">Olá, Davi Demo</p>
+            <p className="font-bold text-gray-900 mt-1">Olá, bem-vindo</p>
           </div>
           <span className="bg-brand-accent/20 text-brand-dark text-xs font-bold px-3 py-1 rounded-full">100% CDI</span>
         </div>
         <p className="text-sm text-gray-500 mt-6">Saldo disponível</p>
-        <p className="text-4xl font-extrabold text-brand-dark mt-1">R$ 12.480,35</p>
+        <p className="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-1">R$ 12.480,35</p>
         <svg viewBox="0 0 320 90" className="w-full h-24 mt-5" role="img" aria-label="Gráfico fictício de evolução do saldo">
           <path d="M0 78 C45 70 70 58 110 60 S175 38 215 34 S285 16 320 8 L320 90 L0 90 Z" fill="#00d66c" opacity="0.16" />
           <path d="M0 78 C45 70 70 58 110 60 S175 38 215 34 S285 16 320 8" fill="none" stroke="#00d66c" strokeWidth="4" strokeLinecap="round" />
@@ -250,6 +262,7 @@ export default function App() {
   const mensagensRef = useRef(null);
   const chatTimerRef = useRef(null);
 
+  // Efeito de digitação do título (era o typewriter do script.js).
   useEffect(() => {
     let i = 0;
     const timer = setInterval(() => {
@@ -260,6 +273,7 @@ export default function App() {
     return () => clearInterval(timer);
   }, []);
 
+  // Reveal ao rolar (era o IntersectionObserver do script.js).
   useEffect(() => {
     const observador = new IntersectionObserver(
       (entradas) => {
@@ -274,8 +288,10 @@ export default function App() {
     );
     document.querySelectorAll(".reveal").forEach((el) => observador.observe(el));
     return () => observador.disconnect();
+    // Reobserva quando o filtro de depoimentos troca os cards na tela.
   }, [filtroDepoimento]);
 
+  // Mantém a última mensagem do chat visível.
   useEffect(() => {
     const caixa = mensagensRef.current;
     if (caixa) caixa.scrollTop = caixa.scrollHeight;
@@ -325,7 +341,8 @@ export default function App() {
 
   function enviarLogin(e) {
     e.preventDefault();
-    
+    // Demonstração: nenhum dado digitado é guardado ou enviado.
+    // Qualquer preenchimento abre a conta fictícia do Dashboard.
     e.currentTarget.reset();
     setFeedbackLogin("");
     setLogado(true);
@@ -433,7 +450,8 @@ export default function App() {
     }, 700);
   }
 
-  
+  // Busca rápida sem depender de acento: "seguranca", "cartao" e "boleto"
+  // encontram a seção certa, igual ao chat.
   const normalizarBusca = (texto) =>
     texto
       .toLowerCase()
@@ -466,7 +484,7 @@ export default function App() {
   return (
     <div id="inicio" className="font-sans bg-gray-100 text-gray-800 antialiased min-h-screen relative">
       <div className="fixed top-0 left-0 h-1 bg-brand-accent z-[60] transition-[width] duration-150" style={{ width: `${progresso}%` }} aria-hidden="true" />
-      {toast && <div role="status" className="fixed left-1/2 -translate-x-1/2 bottom-24 z-[70] bg-brand-dark text-white font-semibold px-5 py-3 rounded-full shadow-2xl">{toast}</div>}
+      {toast && <div role="status" className="fixed left-1/2 -translate-x-1/2 bottom-24 z-[70] bg-brand-dark text-white font-semibold px-5 py-3 rounded-2xl sm:rounded-full shadow-2xl w-[calc(100vw-2rem)] max-w-md text-center">{toast}</div>}
       <div className="bg-white text-gray-600 text-xs sm:text-sm px-4 sm:px-16 py-2 flex justify-between items-center border-b border-gray-200">
         <div>
           Atendimento:{" "}
@@ -499,7 +517,7 @@ export default function App() {
         </nav>
       </div>
 
-      <header className="bg-white shadow-sm sticky top-0 z-40 px-4 sm:px-16 py-4 sm:py-6 flex flex-wrap justify-between items-center gap-4 sm:gap-6">
+      <header className="bg-white shadow-sm sticky top-0 z-40 px-4 sm:px-16 py-3 sm:py-6 flex flex-wrap justify-between items-center gap-3 sm:gap-6">
         <a
           href="#inicio"
           className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight hover:opacity-80 transition focus:outline-none"
@@ -526,8 +544,8 @@ export default function App() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-4">
-          <button type="button" onClick={() => setBuscaAberta(true)} className="px-3 sm:px-4 py-2.5 text-sm font-semibold border border-gray-300 rounded-lg hover:border-brand-accent transition cursor-pointer" aria-label="Buscar no site">
+        <div className="grid w-full grid-cols-[auto_1fr_1fr] items-center gap-2 sm:flex sm:w-auto sm:gap-4">
+          <button type="button" onClick={() => setBuscaAberta(true)} className="px-3 sm:px-4 py-2.5 text-sm font-semibold border border-gray-300 rounded-lg hover:border-brand-accent transition cursor-pointer whitespace-nowrap" aria-label="Buscar no site">
             Buscar <span className="hidden lg:inline text-gray-400">Ctrl K</span>
           </button>
           <button type="button" onClick={compartilhar} className="hidden sm:block px-4 py-2.5 text-sm font-semibold border border-gray-300 rounded-lg hover:border-brand-accent transition cursor-pointer">
@@ -535,7 +553,7 @@ export default function App() {
           </button>
           <a
             href="#login"
-            className="px-4 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base font-medium text-gray-800 border border-gray-800 rounded-lg hover:bg-gray-900 hover:text-white transition cursor-pointer"
+            className="px-2 sm:px-6 py-2.5 sm:py-3 text-[13px] sm:text-base font-medium text-center whitespace-nowrap text-gray-800 border border-gray-800 rounded-lg hover:bg-gray-900 hover:text-white transition cursor-pointer"
           >
             Acessar Conta
           </a>
@@ -544,7 +562,7 @@ export default function App() {
             aria-haspopup="dialog"
             aria-expanded={modalAberto}
             onClick={() => setModalAberto(true)}
-            className="px-4 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base font-medium text-gray-900 bg-brand-accent rounded-lg hover:brightness-95 transition shadow-sm active:scale-95 cursor-pointer"
+            className="px-2 sm:px-6 py-2.5 sm:py-3 text-[13px] sm:text-base font-medium whitespace-nowrap text-gray-900 bg-brand-accent rounded-lg hover:brightness-95 transition shadow-sm active:scale-95 cursor-pointer"
           >
             Abra sua Conta
           </button>
@@ -688,8 +706,8 @@ export default function App() {
           </div>
         </section>
 
-        <section aria-label="Estatísticas da Empresa" className="bg-brand-dark text-white py-16 px-6 sm:px-16">
-          <div className="max-w-[1800px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center reveal">
+        <section aria-label="Estatísticas da Empresa" className="bg-brand-dark text-white py-14 sm:py-16 px-4 sm:px-16">
+          <div className="max-w-[1800px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-center reveal">
             {estatisticas.map(([numero, rotulo], indice) => (
               <button key={rotulo} type="button" onClick={() => rolarPara(["produtos", "ferramentas", "seguranca", "conteudo"][indice])} className="space-y-2 rounded-2xl p-3 hover:bg-white/10 transition cursor-pointer">
                 <span className="block text-3xl sm:text-5xl font-bold text-brand-accent">{numero}</span>
@@ -699,7 +717,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="produtos" className="px-6 sm:px-16 py-20 sm:py-28 max-w-[1800px] mx-auto">
+        <section id="produtos" className="px-4 sm:px-16 py-16 sm:py-28 max-w-[1800px] mx-auto">
           <div className="text-center mb-12 sm:mb-16 space-y-3 sm:space-y-4 reveal">
             <h2 className="text-3xl sm:text-5xl font-bold text-gray-900">
               Nossos Produtos e Serviços
@@ -781,7 +799,7 @@ export default function App() {
 
         <section
           id="diferenciais"
-          className="bg-white py-20 sm:py-24 px-6 sm:px-16 border-y border-gray-200"
+          className="bg-white py-16 sm:py-24 px-4 sm:px-16 border-y border-gray-200"
         >
           <div className="max-w-[1800px] mx-auto">
             <div className="text-center mb-12 sm:mb-16 space-y-3 sm:space-y-4 reveal">
@@ -838,7 +856,7 @@ export default function App() {
 
         <section
           aria-label="Depoimentos de Clientes"
-          className="py-20 sm:py-24 px-6 sm:px-16 bg-white border-t border-gray-200"
+          className="py-16 sm:py-24 px-4 sm:px-16 bg-white border-t border-gray-200"
         >
           <div className="max-w-[1800px] mx-auto">
             <div className="text-center mb-12 sm:mb-16 space-y-3 sm:space-y-4 reveal">
@@ -896,7 +914,7 @@ export default function App() {
 
         <Acessibilidade />
 
-        <section id="faq" className="py-20 sm:py-24 px-4 sm:px-16 bg-gray-100 border-t border-gray-200">
+        <section id="faq" className="py-16 sm:py-24 px-4 sm:px-16 bg-gray-100 border-t border-gray-200">
           <div className="max-w-6xl mx-auto space-y-8">
             <div className="text-center space-y-3 sm:space-y-4 reveal">
               <h2 className="text-3xl sm:text-5xl font-bold text-gray-900">
@@ -949,10 +967,10 @@ export default function App() {
         </section>
       </main>
 
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end">
         {chatAberto && (
           <div
-            className="w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden mb-4 transition-all duration-300 origin-bottom-right"
+            className="w-[calc(100vw-2rem)] max-w-sm sm:w-96 sm:max-w-none bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden mb-4 transition-all duration-300 origin-bottom-right"
             role="dialog"
             aria-labelledby="chat-header-title"
           >
@@ -1062,7 +1080,7 @@ export default function App() {
             <span className="online-pulse absolute inline-flex h-full w-full rounded-full bg-brand-accent opacity-75"></span>
             <span className="relative inline-flex rounded-full h-3 w-3 bg-brand-accent"></span>
           </span>
-          <span className="text-sm font-semibold pr-1">Atendimento Online</span>
+          <span className="hidden sm:inline text-sm font-semibold pr-1">Atendimento Online</span>
           <svg className="w-6 h-6 fill-current text-brand-accent" viewBox="0 0 24 24">
             <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.2L4 17.2V4h16v12z" />
           </svg>
@@ -1071,7 +1089,7 @@ export default function App() {
 
       {produtoDetalhe && (
         <div className="fixed inset-0 z-[65] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="produto-detalhe-titulo" onClick={(e) => e.target === e.currentTarget && setProdutoDetalhe(null)}>
-          <article className="bg-white rounded-3xl max-w-lg w-full p-7 sm:p-9 relative">
+          <article className="bg-white rounded-3xl w-[calc(100vw-2rem)] max-w-lg p-6 sm:p-9 relative max-h-[92dvh] overflow-y-auto">
             <button type="button" aria-label="Fechar detalhes do produto" onClick={() => setProdutoDetalhe(null)} className="absolute top-4 right-5 text-3xl cursor-pointer">×</button>
             <div className="w-14 h-14 rounded-2xl bg-brand-accent/15 text-brand-dark flex items-center justify-center"><Icone nome={produtoDetalhe.icone} className="w-8 h-8" /></div>
             <h2 id="produto-detalhe-titulo" className="text-3xl font-bold mt-5">{produtoDetalhe.titulo}</h2>
@@ -1084,7 +1102,7 @@ export default function App() {
 
       {buscaAberta && (
         <div className="fixed inset-0 z-[65] bg-slate-900/70 backdrop-blur-sm flex items-start justify-center p-4 pt-20" role="dialog" aria-modal="true" aria-label="Busca rápida" onClick={(e) => e.target === e.currentTarget && setBuscaAberta(false)}>
-          <div className="bg-white rounded-3xl max-w-xl w-full p-5 shadow-2xl">
+          <div className="bg-white rounded-3xl w-[calc(100vw-2rem)] max-w-xl p-5 shadow-2xl">
             <label htmlFor="busca-rapida" className="font-bold text-lg">O que tu procura?</label>
             <input id="busca-rapida" autoFocus value={termoBusca} onChange={(e) => setTermoBusca(e.target.value)} placeholder="Pix, tarifas, vagas, segurança..." className="w-full mt-3 p-4 border border-gray-300 rounded-2xl focus:ring-2 focus:ring-brand-accent outline-none" />
             <div className="mt-4 space-y-2 max-h-80 overflow-y-auto">
@@ -1102,16 +1120,16 @@ export default function App() {
       )}
 
       {progresso > 12 && (
-        <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="fixed bottom-6 left-6 z-50 bg-brand-dark text-white font-bold px-4 py-3 rounded-full shadow-2xl cursor-pointer" aria-label="Voltar ao topo">
-          ↑ Topo
+        <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-50 bg-brand-dark text-white font-bold px-3.5 sm:px-4 py-3 rounded-full shadow-2xl cursor-pointer" aria-label="Voltar ao topo">
+          ↑<span className="hidden sm:inline"> Topo</span>
         </button>
       )}
 
       <footer
         id="footer"
-        className="bg-white text-gray-600 border-t border-gray-300 px-6 sm:px-16 pt-16 pb-10"
+        className="bg-white text-gray-600 border-t border-gray-300 px-4 sm:px-16 pt-14 sm:pt-16 pb-10"
       >
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16 max-w-[1800px] mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-12 mb-12 sm:mb-16 max-w-[1800px] mx-auto">
           <div className="space-y-4">
             <div className="text-3xl font-bold tracking-tight text-gray-900">
               Fin<span className="text-brand-accent">Nova</span>

@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react";
 
+// Cadastro em etapas do FinNova.
+// Demonstração de portfólio: nada é enviado, guardado ou validado num servidor.
+// Não use dados reais aqui. Quando a API em Go existir, a etapa final
+// vira um POST e as validações se repetem no back-end.
 
 const etapas = ["Seus dados", "Conta", "Revisão"];
 
@@ -120,9 +124,9 @@ export default function CadastroModal({ aberto, aoFechar, aoEntrarDemo }) {
       onClick={(e) => {
         if (e.target === e.currentTarget) aoFechar();
       }}
-      className="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overflow-x-hidden"
     >
-      <div className="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <div className="bg-white rounded-2xl w-[calc(100vw-1.5rem)] max-w-md p-5 sm:p-8 shadow-2xl relative max-h-[92dvh] overflow-y-auto overflow-x-hidden">
         <button
           type="button"
           aria-label="Fechar janela de cadastro"

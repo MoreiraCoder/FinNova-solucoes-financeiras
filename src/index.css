@@ -11,6 +11,11 @@ html {
   scroll-behavior: smooth;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 .typing-cursor::after {
   content: "|";
   margin-left: 0.06em;
@@ -30,6 +35,8 @@ html {
   }
 }
 
+/* Conteúdo nunca nasce invisível: o reveal só desloca alguns pixels.
+   Se o observador não disparar, a página continua completa. */
 .reveal {
   opacity: 1;
   transform: translateY(10px);
@@ -89,7 +96,10 @@ input:focus-visible {
 }
 
 
-
+/* Alto contraste SEM filter no body: filter num ancestral vira a referência
+   dos elementos position: fixed, e chat, modais, busca Ctrl+K e voltar ao
+   topo fugiriam da tela para o fim da página. Aqui o contraste vem de
+   texto mais escuro no claro, mais claro no escuro, borda e sublinhado. */
 body.finnova-alto-contraste .text-gray-400,
 body.finnova-alto-contraste .text-gray-500,
 body.finnova-alto-contraste .text-gray-600 {
@@ -120,7 +130,7 @@ body.finnova-alto-contraste input:focus-visible {
   outline-offset: 2px;
 }
 
-
+/* Âncora nenhuma nasce escondida embaixo do header fixo. */
 section[id],
 footer[id],
 div[id="login"] {
